@@ -12,8 +12,8 @@ mkdir -p /root/.secrets && chmod 700 /root/.secrets
 # write the Gemini key from the task prompt to /root/.secrets/gemini_key (chmod 600). Never commit it.
 ```
 
-Chromium for rendering: `/opt/pw-browsers/chromium_headless_shell-*/chrome-linux/headless_shell`
-(find the exact path with `ls -d /opt/pw-browsers/chromium_headless_shell-*`). Machine has 2 CPU cores:
+Chromium for rendering: `ls -d /opt/pw-browsers/chromium_headless_shell-*/*/{headless_shell,chrome-headless-shell} 2>/dev/null`
+(newer images use `chrome-headless-shell-linux64/chrome-headless-shell`, older ones `chrome-linux/headless_shell`). Machine has 2 CPU cores:
 never run renders in parallel.
 
 ## 1. Refresh stats for earlier videos (Notion)
@@ -66,7 +66,7 @@ Create the Notion row (Videos data source) with: Title "Day N: <Name>", Day, Sta
 Tool "Remotion", Voice "Zubenelgenubi", Hook, YouTube title (under 60 chars, curiosity-driven),
 Description (hook, the 3 moves as a list, the comment question, then exactly:
 "The full office politics playbook:\nhttps://officemafia.gumroad.com/l/officemafiaebook\n\nDaily office politics on Threads: @officemafia99\n\n#officepolitics #careeradvice #corporatelife #worktips #shorts"),
-and page content with the voiceover text and a scene plan table. Follow the Day 8 page as the template.
+and page content with the voiceover text and a scene plan table. Follow the Day 38 page as the template.
 
 ## 4. Voice
 
@@ -79,37 +79,55 @@ python3 tools/asr_segments.py public/voice/dayN_raw.wav
 - Compare the transcript with the script. Segment-level ASR splits words oddly; if a line looks wrong,
   re-transcribe that time range as one chunk before concluding the voice is wrong. If the voice truly
   skipped, repeated or misread words, or read the director's notes aloud, regenerate once.
-- Add pauses with `tools/pad_voice.py`: about 0.3 to 0.5 s before each Move and before the punch line,
-  0.5 s before the closing question. Keep the total voice under 56 s. The tool prints remapped times
+- Add pauses with `tools/pad_voice.py` only where the natural gap is under about 0.7 s: aim for about 0.8 to 1 s
+  before each Move, the punch line and the closing question (Gemini often leaves these gaps already; Day 38 needed none). Keep the total voice under 56 s. The tool prints remapped times
   for every timestamp you pass; use those for scene and caption timing.
 
-## 5. Build the video (Remotion)
+## 5. Build the video (Remotion, stick-figure style)
 
-- Copy `src/Day8.tsx` to `src/DayN.tsx` as the starting point, rename `SCENES8`/`DAY8_DURATION`/`Day8`,
-  register it in `src/Root.tsx`.
-- Motion style (owner feedback, Day 13): smooth, not bouncy. Use `src/Day13.tsx` and `src/day13/` as the template
-  (copy the folder to `src/dayN/`): one file per scene plus `kit.tsx`, scenes chained in `<TransitionSeries>` from
-  `@remotion/transitions` (12 frame slide, wipe or fade; each sequence lasts until the next scene's start + 12 frames),
-  every scene also registered as its own composition in a `DayN-Scenes` folder in `Root.tsx`.
-  Animate with `interpolate()` + `Easing.bezier`/`Easing.spring({damping: 200})`, a keyframed `Camera` zoom on the
-  important element, staggered rows, gentle float or breathing, and hand-drawn annotations from
-  `@remotion/rough-notation` (CrossedOff, Circle, StrikeThrough, Highlight, Underline) driven by `progress`.
-  Pass CSS `scale` as a string (`String(x)`): React appends px to a numeric `scale` and the zoom silently does nothing.
-  Do not use WebGL transitions or `@remotion/effects` (light leaks, blur-slide): they need `--gl=swangle` and render
-  at about 3 s per frame on this machine.
-- Every scene must show something specific to the script, not just text. Mix:
-  - animated character scenes (Person, Fg scaler, Table/desk, CoffeeStation, Screen, Spotlight from
-    Day6 to Day8),
-  - UI mockups (ChatCard + Bubble, email compose with typedText/TypeClicks, calendar cards, trackers),
-  - dark cards for the rule and the punch line (SerifLine), and the standard End card.
+Since Day 38 every video uses the stick-figure style (owner's choice, Dec 2026; adapted from the
+animation-styles skill, style 22): white round heads, ink limbs, coloured shirts, one hanging lamp in a dim warm
+room, film grain. Characters move on twos (12 drawings a second); camera, captions and text stay smooth.
+Days 13 to 37 used the flat-vector kit in `src/day13/`; do not use it for new videos.
+
+- Template: copy `src/Day38.tsx` to `src/DayN.tsx` and the folder `src/day38/` to `src/dayN/`. Rename
+  `DAY38_DURATION`, `SCENES38`, `CUTS38`, `Day38`, the voice and music file names, and register the video plus
+  every scene (in a `DayN-Scenes` folder) in `src/Root.tsx`.
+- Files in the folder:
+  - `stick.tsx`: the style kit. `Person` (props: x, k scale, shirt colour, facing, front/back hand targets relative
+    to the shoulder, walk phase, mood smile/flat/worried/sad/shock/smug, look, brow), `handAt`/`headAt` (screen
+    positions for props held in hand), `Hand` (redraw a hand on top of a prop), `Desk`, `Laptop`, `Coins`,
+    `Bubble`, `Scribble`, `Loop`, `Check`, `Txt`, colours `SK` (you = red, boss = navy, rival = green,
+    finance/other = purple).
+  - `shell.tsx`: `Shell` wraps one scene (room inside the camera, grain, OFFICE MAFIA mark, `NoteLabel`
+    step label on a paper note, captions). Scene children are SVG elements in a 1080x1920 coordinate space.
+  - `kit.tsx`: timing helpers (`useT`, `CL`, `OUT`, `INOUT`, `mix`), `Camera`, `Caps`.
+  - one file per scene: Hook, Rule, Move1, Move2, Move3, Outro (Punch + End).
+- Scene recipe (keep it; change the props and situations to fit the script):
+  - Hook: the main visual is on screen from frame 0 with a character already moving; the twist appears on the
+    second sentence (red loop, scribble, a worried face, an object dropping in).
+  - Rule and Moves: two or three characters acting the situation out, with the exact line said in a speech bubble
+    or written on a sign, a laptop screen, a page or a door plate. Show the bad version scribbled out, then the
+    good version with an amber highlight or stamp.
+  - Punch: the dimmed room (`dim={0.42}`), serif `Reveal` lines (imported from `day37/Outro`), one simple
+    prop pair below the text showing the contrast.
+  - End: the question with you (k 0.38) under it, then the King logo block at `paddingTop: 290`, you waving.
+- Layout rules learned on Day 38:
+  - Floor line at y 1180, characters stand at y 1170 with k 0.62 (head top about y 586). Scene content between
+    y 420 and 1180; captions at top 1300 (white, amber key words) on the dark floor.
+  - `NoteLabel` occupies y 220 to about 392. Titles must fit one line at 54 px: 26 characters or fewer.
+    Anything held above a head (signs) must have its top at y 430 or lower.
+  - Keep everything between x 40 and 1040, and allow for the camera zoom (1.04 to 1.1 pushes edges out by
+    20 to 50 px).
+  - Shoulders sit at the torso corners; default hands hang outward. For a held prop, set the hand target with
+    `front`/`back` and place the prop with `handAt(...)`, then redraw the hand with `Hand` on top.
+  - Put `<Sfx>` elements outside `Shell` (inside the scene's fragment), never inside the SVG.
+  - Speech bubbles: 36 to 42 px text, at most about 32 characters per line inside a 720 px bubble.
 - Scene boundaries sit in the silences between sections. Captions: one entry per spoken sentence with
   `start` = speech start, `se` = speech end, `end` = just before the next caption.
-- Layout rules learned the hard way: StepLabel occupies y 210 to 400; keep scene content between 420
-  and 1180; captions at top 1250 to 1290. Arms with large angles (over ~120) cover faces; use pointing
-  arms around 60 to 80 degrees, or a straight raised hand around 170. `armL` on a `facing={-1}` person points
-  left. Clapping does not read in this style.
 - Music: `python3 make_audio.py <total_seconds> music_dayN.wav <punch_start> <punch_end>` (drums drop
   out during the punch line). Music volume 0.13, rising to 0.32 after the voice ends.
+- Do not use WebGL transitions or `@remotion/effects`: they need `--gl=swangle` and render at about 3 s per frame.
 
 Check before the full render:
 ```bash
@@ -121,9 +139,13 @@ or the reverse, then re-check the frames you changed.
 Render and normalize:
 ```bash
 npx remotion render src/index.ts DayN out/dayN_raw.mp4 --browser-executable=<chromium> --crf=18 --log=error
-./normalize.sh out/dayN_raw.mp4 out/Office_Mafia_DayN_<Name_With_Underscores>.mp4
+./normalize.sh out/dayN_raw.mp4 out/dayN_norm.mp4
+# film grain makes the file about 75 MB at 11 Mbps: re-encode for upload (about 30 MB, looks the same)
+ffmpeg -i out/dayN_norm.mp4 -c:v libx264 -preset medium -crf 22 -maxrate 5M -bufsize 10M -pix_fmt yuv420p \
+  -c:a copy -movflags +faststart out/Office_Mafia_DayN_<Name_With_Underscores>.mp4
 ```
-Verify: duration under 60 s, loudness about -14 LUFS (`ffmpeg -i f -af ebur128=peak=true -f null -`),
+A full render takes about 12 minutes; run it in the background and poll.
+Verify: duration under 60 s, file under 40 MB, loudness about -14 LUFS (`ffmpeg -i f -af ebur128=peak=true -f null -`),
 and look at a 14-frame contact sheet of the final MP4.
 
 ## 6. Publish
@@ -143,6 +165,9 @@ and look at a 14-frame contact sheet of the final MP4.
      #officepolitics #careeradvice #corporatelife #worklife #career,
      instagramData {type "REEL", showReelOnFeed true, isAiGenerated false}. Same time as the others.
    - If Metricool returns "Failed to normalize media", wait a minute and retry once.
+   - Metricool's free plan has a monthly post limit: from Nov 8 to Nov 30 2026 every post failed with
+     "You have reached your Metricool account limit." After scheduling, call `getScheduledPosts` for the previous
+     two days: if any post shows that error, say so prominently in the report to the owner.
 3. Update the Notion row: Status "Scheduled", Duration (s), Publish date (datetime, +07:00),
    Pinned comment checked, Learnings (one line on anything that went wrong or was learned).
 
