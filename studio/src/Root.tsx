@@ -215,6 +215,13 @@ import {Move1 as D41Move1} from './day41/Move1';
 import {Move2 as D41Move2} from './day41/Move2';
 import {Move3 as D41Move3} from './day41/Move3';
 import {Punch as D41Punch, End as D41End} from './day41/Outro';
+import {Day42, DAY42_DURATION, SCENES42} from './Day42';
+import {Hook as D42Hook} from './day42/Hook';
+import {Rule as D42Rule} from './day42/Rule';
+import {Move1 as D42Move1} from './day42/Move1';
+import {Move2 as D42Move2} from './day42/Move2';
+import {Move3 as D42Move3} from './day42/Move3';
+import {Punch as D42Punch, End as D42End} from './day42/Outro';
 import {CharTest} from './CharTest';
 import {FPS, s} from './theme';
 
@@ -520,6 +527,16 @@ export const Root: React.FC = () => (
       <Composition id="D41-Move3" component={D41Move3} durationInFrames={SCENES41.Move3} fps={FPS} width={1080} height={1920} />
       <Composition id="D41-Punch" component={D41Punch} durationInFrames={SCENES41.Punch} fps={FPS} width={1080} height={1920} />
       <Composition id="D41-End" component={D41End} durationInFrames={SCENES41.End} fps={FPS} width={1080} height={1920} />
+    </Folder>
+    <Composition id="Day42" component={Day42} durationInFrames={s(DAY42_DURATION)} fps={FPS} width={1080} height={1920} />
+    <Folder name="Day42-Scenes">
+      <Composition id="D42-Hook" component={D42Hook} durationInFrames={SCENES42.Hook} fps={FPS} width={1080} height={1920} />
+      <Composition id="D42-Rule" component={D42Rule} durationInFrames={SCENES42.Rule} fps={FPS} width={1080} height={1920} />
+      <Composition id="D42-Move1" component={D42Move1} durationInFrames={SCENES42.Move1} fps={FPS} width={1080} height={1920} />
+      <Composition id="D42-Move2" component={D42Move2} durationInFrames={SCENES42.Move2} fps={FPS} width={1080} height={1920} />
+      <Composition id="D42-Move3" component={D42Move3} durationInFrames={SCENES42.Move3} fps={FPS} width={1080} height={1920} />
+      <Composition id="D42-Punch" component={D42Punch} durationInFrames={SCENES42.Punch} fps={FPS} width={1080} height={1920} />
+      <Composition id="D42-End" component={D42End} durationInFrames={SCENES42.End} fps={FPS} width={1080} height={1920} />
     </Folder>
     <Composition id="CharTest" component={CharTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
   </>
