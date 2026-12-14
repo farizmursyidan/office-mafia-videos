@@ -30,6 +30,45 @@ export const NoteLabel: React.FC<{n: string; title: string}> = ({n, title}) => {
   );
 };
 
+/* Hook text for frame 0: the hook's tension in big type on a paper note, readable with the sound off.
+   Fully visible on the first frame (no fade in), it settles slightly, then leaves when the hook ends. */
+export const HookTitle: React.FC<{lines: string[]; hl?: string; until?: number}> = ({lines, hl, until = 99}) => {
+  const {t} = useT();
+  const settle = interpolate(t, [0, 0.5], [0, 1], {...CL, easing: OUT});
+  const out = interpolate(t, [until - 0.3, until], [1, 0], CL);
+  if (out <= 0) return null;
+  return (
+    <div style={{position: 'absolute', top: 175, left: 50, right: 50, display: 'flex', justifyContent: 'center', opacity: out}}>
+      <div
+        style={{
+          background: SK.white,
+          border: `8px solid ${SK.ink}`,
+          borderRadius: 18,
+          padding: '20px 34px 24px',
+          rotate: `${interpolate(settle, [0, 1], [-2.5, -1])}deg`,
+          scale: String(interpolate(settle, [0, 1], [1.04, 1])),
+          boxShadow: '12px 18px 0 rgba(0,0,0,0.3)',
+          maxWidth: 980,
+        }}
+      >
+        {lines.map((l, i) => (
+          <div key={i} style={{fontFamily: SANS, fontWeight: 900, fontSize: 70, lineHeight: 1.08, color: SK.ink, letterSpacing: -1.5, textAlign: 'center', whiteSpace: 'nowrap'}}>
+            {hl && l.includes(hl) ? (
+              <>
+                {l.slice(0, l.indexOf(hl))}
+                <span style={{background: SK.amber, padding: '0 10px', borderRadius: 8}}>{hl}</span>
+                {l.slice(l.indexOf(hl) + hl.length)}
+              </>
+            ) : (
+              l
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 /* One stick-figure scene: the room (zoomed by the camera), grain on top, then label and captions. */
 export const Shell: React.FC<{
   shots?: Shot[];
@@ -37,9 +76,10 @@ export const Shell: React.FC<{
   caps?: Cap[];
   lampX?: number;
   dim?: number;
+  hook?: {lines: string[]; hl?: string; until?: number};
   over?: React.ReactNode;
   children?: React.ReactNode;
-}> = ({shots = [{t: 0, x: 540, y: 800, z: 1}], label, caps, lampX, dim, over, children}) => (
+}> = ({shots = [{t: 0, x: 540, y: 800, z: 1}], label, caps, lampX, dim, hook, over, children}) => (
   <AbsoluteFill style={{background: SK.wall}}>
     <Camera shots={shots}>
       <Room lampX={lampX} dim={dim}>
@@ -50,6 +90,7 @@ export const Shell: React.FC<{
     <Grain />
     <Mark dark />
     {label ? <NoteLabel n={label.n} title={label.title} /> : null}
+    {hook ? <HookTitle {...hook} /> : null}
     {caps ? <Caps top={1300} caps={caps} dark /> : null}
   </AbsoluteFill>
 );

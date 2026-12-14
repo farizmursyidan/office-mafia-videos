@@ -46,7 +46,9 @@ preachy, never motivational-poster. English only.
 
 Hard rules:
 - No em dashes or en dashes anywhere (script, titles, descriptions, captions, code strings).
-- 125 to 150 words, so the final video lands at 50 to 58 seconds. Must stay under 60 s.
+- 80 to 115 words, so the final video lands at 30 to 45 seconds (changed Dec 14 2026: the 50 to 58 s videos kept
+  viewers only about 16% of the way through; make it as long as the idea needs and not one second longer).
+  Must stay under 60 s.
 - No pause tags like `<short pause>` (TTS reads them aloud). Pauses are added in the edit.
 - Structure:
   1. Hook (1 to 3 very short sentences, under 2.5 s each). Talk to "you", make it about something happening
@@ -54,17 +56,29 @@ Hard rules:
      already knows. You'll be the last to know." Avoid generic openers ("X is never a surprise", "Here's why").
      The first frame must already show the hook's main visual (no empty card fading in), with motion within 0.5 s.
   2. One line of context or "the rule nobody tells you"
-  3. Three numbered moves ("Move one: ...", or "Rule one", "Sign one"), each with one concrete, specific example
+  3. Two or three numbered moves ("Move one: ...", or "Rule one", "Sign one"), each with one concrete, specific
+     example or exact sentence. Two strong moves beat three where one is weak.
   4. Punch line: two short contrasting sentences
   5. Question for the comments, then: "Tell me in the comments. The full playbook is linked on the channel."
-- Topics so far are listed in Notion. Good territory: credit, visibility, managers, meetings, promotions,
-  office alliances, gatekeepers, reorgs, performance reviews, difficult coworkers, email politics, saying no.
+- Topic choice (Dec 14 2026, from the first stick-figure results: "Your Boss Picked You to Work the Holidays" 1.3K
+  and "Your Boss Keeps Cancelling Your 1:1" 1.0K views against 72 and 164 for budget and agenda strategy topics):
+  - The hook names something a boss or coworker is doing TO the viewer right now, a small injustice almost every
+    employee has felt: passed over, ignored, blamed, overloaded, cancelled on, talked over, credit taken, left out.
+    Strategy topics (agendas, budgets, alliances) only when framed as that pain ("Your ideas keep dying in
+    meetings"), with the strategy as the fix.
+  - Use timing: the season and the calendar (holidays, year-end reviews, raises in January, the first week back,
+    reorgs, bonus season).
+  - Hits come in streaks. Take the median YouTube Views of the last 20 published videos in Notion; any video with at
+    least 3 times that number is a hit. When the last hit is among the 5 most recent videos, make this one the same
+    kind of idea (same kind of pain, same shape of hook) with a new situation. After 5 videos in a row under the
+    median, change the kind of idea, not the posting time.
+  - Topics so far are listed in Notion; do not repeat one.
 
 Save the script to `studio/scripts/dayN.txt`.
 
 Create the Notion row (Videos data source) with: Title "Day N: <Name>", Day, Status "Script ready",
-Tool "Remotion", Voice "Zubenelgenubi", Hook, YouTube title (under 60 chars, curiosity-driven),
-Description (hook, the 3 moves as a list, the comment question, then exactly:
+Tool "Remotion", Voice "Zubenelgenubi", Hook, YouTube title (under 60 chars, curiosity-driven, then " #officepolitics"),
+Description (hook, the moves as a list, the comment question, then exactly:
 "The full office politics playbook:\nhttps://officemafia.gumroad.com/l/officemafiaebook\n\nDaily office politics on Threads: @officemafia99\n\n#officepolitics #careeradvice #corporatelife #worktips #shorts"),
 and page content with the voiceover text and a scene plan table. Follow the Day 38 page as the template.
 
@@ -80,7 +94,7 @@ python3 tools/asr_segments.py public/voice/dayN_raw.wav
   re-transcribe that time range as one chunk before concluding the voice is wrong. If the voice truly
   skipped, repeated or misread words, or read the director's notes aloud, regenerate once.
 - Add pauses with `tools/pad_voice.py` only where the natural gap is under about 0.7 s: aim for about 0.8 to 1 s
-  before each Move, the punch line and the closing question (Gemini often leaves these gaps already; Day 38 needed none). Keep the total voice under 56 s. The tool prints remapped times
+  before each Move, the punch line and the closing question (Gemini often leaves these gaps already; Day 38 needed none). Keep the total voice under 42 s. The tool prints remapped times
   for every timestamp you pass; use those for scene and caption timing.
 
 ## 5. Build the video (Remotion, stick-figure style)
@@ -106,6 +120,12 @@ Days 13 to 37 used the flat-vector kit in `src/day13/`; do not use it for new vi
 - Scene recipe (keep it; change the props and situations to fit the script):
   - Hook: the main visual is on screen from frame 0 with a character already moving; the twist appears on the
     second sentence (red loop, scribble, a worried face, an object dropping in).
+  - Hook text (Dec 14 2026): pass `hook={{lines: [...], hl: 'WORD', until: <hook end s>}}` to the Hook scene's
+    `Shell`. It shows the hook's tension in big type on a paper note from frame 0, so a viewer scrolling with the
+    sound off knows in one second what is wrong and why it is about them. At most 2 lines of 22 characters or fewer
+    (70 px), one highlighted word, usually YOU or the injustice ("Your boss picked YOU" / "to work the holidays").
+    The note covers y 175 to about 400: keep the Hook scene's own content below y 430 (no NoteLabel in the Hook).
+    Test: look at frame 0 with the sound off; if it does not say what is wrong, rewrite the hook text.
   - Rule and Moves: two or three characters acting the situation out, with the exact line said in a speech bubble
     or written on a sign, a laptop screen, a page or a door plate. Show the bad version scribbled out, then the
     good version with an amber highlight or stamp.
@@ -145,7 +165,7 @@ ffmpeg -i out/dayN_norm.mp4 -c:v libx264 -preset medium -crf 22 -maxrate 5M -buf
   -c:a copy -movflags +faststart out/Office_Mafia_DayN_<Name_With_Underscores>.mp4
 ```
 A full render takes about 12 minutes; run it in the background and poll.
-Verify: duration under 60 s, file under 40 MB, loudness about -14 LUFS (`ffmpeg -i f -af ebur128=peak=true -f null -`),
+Verify: duration 30 to 45 s (never over 60 s), file under 40 MB, loudness about -14 LUFS (`ffmpeg -i f -af ebur128=peak=true -f null -`),
 and look at a 14-frame contact sheet of the final MP4.
 
 ## 6. Publish
@@ -156,7 +176,7 @@ and look at a 14-frame contact sheet of the final MP4.
    the raw GitHub URL.
    - YouTube: provider youtube, text = the Notion Description, firstCommentText =
      "The full office politics playbook: https://officemafia.gumroad.com/l/officemafiaebook",
-     youtubeData {title, type "short", privacy "public", tags (5), category "EDUCATION",
+     youtubeData {title (ends with " #officepolitics"), type "short", privacy "public", tags (5), category "EDUCATION",
      madeForKids false, isAiGeneratedContent false}.
    - TikTok: provider tiktok, a shorter caption (hook, one line, the question with a pointing-down emoji,
      "Full office politics playbook: link in bio", hashtags #officepolitics #careeradvice #corporatelife
