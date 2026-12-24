@@ -20,8 +20,12 @@ never run renders in parallel.
 
 Before making the new video, update every earlier row in the Notion Videos data source:
 - Metricool `getScheduledPosts` from the first Publish date to now: posts with status PUBLISHED give the
-  public YouTube, TikTok and Instagram URLs. Set Status "Published" once at least the YouTube post is live
-  (never change a row whose Status is "Archived"), and fill YouTube URL, TikTok URL, Instagram URL.
+  public TikTok and Instagram URLs (and YouTube URLs up to Day 44). Fill TikTok URL and Instagram URL.
+  From Day 45 on, YouTube does not go through Metricool: the separate task "Office Mafia YouTube upload" posts it
+  through vidIQ, fills YouTube URL and sets Status "Published". Never clear or overwrite a YouTube URL. If a row's
+  Publish date is past and its YouTube URL is empty, say so prominently in the report; do not post it yourself.
+  A row counts as Published once the YouTube video is live, even if TikTok and Instagram failed.
+  Never change a row whose Status is "Archived".
 - Metricool analytics (`getAnalyticsDataByMetrics`, range = first Publish date to today):
   - TikTok per video: TKPO03 (url), TKPO07 views, TKPO08 likes, TKPO10 shares. Match rows by video id in the URL.
   - Instagram reels: IGRE06 (url), IGRE23 views. Match by URL or publish date.
@@ -187,12 +191,13 @@ and look at a 14-frame contact sheet of the final MP4.
 
 1. Copy the MP4 to the repo root, commit ("Add Day N: <Name>"), push. Confirm
    `https://raw.githubusercontent.com/farizmursyidan/office-mafia-videos/main/<file>.mp4` returns 200.
-2. Metricool (blogId and timezone in the task prompt): three scheduled posts (YouTube, TikTok, Instagram) at the chosen time, media =
+   Keep the file name pattern `Office_Mafia_DayN_<Name>.mp4`, with exactly one file per day: the YouTube task finds it by that.
+2. YouTube: do NOT schedule it in Metricool (changed Dec 24 2026, the free plan runs out after 20 posts a month). The separate
+   task "Office Mafia YouTube upload" runs every day at 20:41 Asia/Jakarta and posts, through vidIQ, the Notion row
+   whose Publish date is that day, whose Status is "Scheduled" and whose YouTube URL is empty. It uses the row's YouTube title and
+   Description as they are, so both must be final. This replaces what the task prompt says about YouTube.
+3. Metricool (blogId and timezone in the task prompt): two scheduled posts (TikTok, Instagram) at the chosen time, media =
    the raw GitHub URL.
-   - YouTube: provider youtube, text = the Notion Description, firstCommentText =
-     "The full office politics playbook: https://officemafia.gumroad.com/l/officemafiaebook",
-     youtubeData {title (ends with " #officepolitics"), type "short", privacy "public", tags (5), category "EDUCATION",
-     madeForKids false, isAiGeneratedContent false}.
    - TikTok: provider tiktok, a shorter caption (hook, one line, the question with a pointing-down emoji,
      "Full office politics playbook: link in bio", hashtags #officepolitics #careeradvice #corporatelife
      #worktok #career), tiktokData {privacyOption "PUBLIC_TO_EVERYONE", title, all toggles false}.
@@ -200,11 +205,12 @@ and look at a 14-frame contact sheet of the final MP4.
      #officepolitics #careeradvice #corporatelife #worklife #career,
      instagramData {type "REEL", showReelOnFeed true, isAiGenerated false}. Same time as the others.
    - If Metricool returns "Failed to normalize media", wait a minute and retry once.
-   - Metricool's free plan has a monthly post limit: from Nov 8 to Nov 30 2026 every post failed with
-     "You have reached your Metricool account limit." After scheduling, call `getScheduledPosts` for the previous
+   - Metricool's free plan publishes 20 posts per calendar month and resets on the 1st. Posts failed with
+     "You have reached your Metricool account limit." from Nov 8 to Nov 30 and again from Dec 17 2026. A TikTok or Instagram
+     failure never stops the YouTube post, so finish the Notion row either way. After scheduling, call `getScheduledPosts` for the previous
      two days: if any post shows that error, say so prominently in the report to the owner.
-3. Update the Notion row: Status "Scheduled", Duration (s), Publish date (datetime, +07:00),
-   Pinned comment checked, Learnings (one line on anything that went wrong or was learned).
+4. Update the Notion row: Status "Scheduled", Duration (s), Publish date (datetime, +07:00), YouTube URL left empty,
+   Pinned comment unchecked (vidIQ cannot add a first comment), Learnings (one line on anything that went wrong or was learned).
 
 ## 7. Safety rules
 
