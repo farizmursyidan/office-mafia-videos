@@ -55,7 +55,7 @@ Hard rules:
      to the viewer right now, and end on tension, e.g. "Your company is planning a reorg right now. Your boss
      already knows. You'll be the last to know." Avoid generic openers ("X is never a surprise", "Here's why").
      The first frame must already show the hook's main visual (no empty card fading in), with motion within 0.5 s.
-  2. One line of context or "the rule nobody tells you"
+  2. One line of context or the rule behind it (vary the wording, see the humanizer pass)
   3. Two or three numbered moves ("Move one: ...", or "Rule one", "Sign one"), each with one concrete, specific
      example or exact sentence. Two strong moves beat three where one is weak.
   4. Punch line: two short contrasting sentences
@@ -73,6 +73,21 @@ Hard rules:
     kind of idea (same kind of pain, same shape of hook) with a new situation. After 5 videos in a row under the
     median, change the kind of idea, not the posting time.
   - Topics so far are listed in Notion; do not repeat one.
+
+Humanizer pass (Dec 24 2026, owner's request), after the draft and before saving, recording or building anything:
+- Load the skill `anthropic-skills:humanizer` with the Skill tool and run the script, the YouTube title, the
+  description and the TikTok/Instagram caption through it, including its final "what still sounds AI generated"
+  check. If the skill cannot be loaded, do the same edit by hand with the points below and say so in the report.
+- Read the script aloud in your head: it is spoken by one person to one person. Use contractions. Compare it with the
+  last 5 files in `studio/scripts/` and do not reuse their sentence patterns.
+- Look hardest for: "it's not X, it's Y" and "Not X. Say Y." contrasts, groups of three, slogan lines, every sentence
+  having the same length, and the rule line always starting "Here's the rule nobody tells you" (say it another way in
+  most videos).
+- The punch line stays two short lines (the Punch scene shows two), but they do not have to mirror each other.
+- The rules in this section win over the skill: word count, structure, no dashes, the closing sentence, the links and
+  the hashtags stay. Never add invented personal experiences, names, studies, quotes or numbers to sound human.
+- Only the final text goes into the script file and Notion, never the skill's drafts or notes. Count the words again
+  after the pass.
 
 Save the script to `studio/scripts/dayN.txt`.
 
