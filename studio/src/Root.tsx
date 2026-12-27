@@ -270,6 +270,12 @@ import {Rule as D50Rule} from './day50/Rule';
 import {Move1 as D50Move1} from './day50/Move1';
 import {Move2 as D50Move2} from './day50/Move2';
 import {Punch as D50Punch, End as D50End} from './day50/Outro';
+import {Day51, DAY51_DURATION, SCENES51} from './Day51';
+import {Hook as D51Hook} from './day51/Hook';
+import {Rule as D51Rule} from './day51/Rule';
+import {Move1 as D51Move1} from './day51/Move1';
+import {Move2 as D51Move2} from './day51/Move2';
+import {Punch as D51Punch, End as D51End} from './day51/Outro';
 import {CharTest} from './CharTest';
 import {FPS, s} from './theme';
 
@@ -657,6 +663,15 @@ export const Root: React.FC = () => (
       <Composition id="D50-Move2" component={D50Move2} durationInFrames={SCENES50.Move2} fps={FPS} width={1080} height={1920} />
       <Composition id="D50-Punch" component={D50Punch} durationInFrames={SCENES50.Punch} fps={FPS} width={1080} height={1920} />
       <Composition id="D50-End" component={D50End} durationInFrames={SCENES50.End} fps={FPS} width={1080} height={1920} />
+    </Folder>
+    <Composition id="Day51" component={Day51} durationInFrames={s(DAY51_DURATION)} fps={FPS} width={1080} height={1920} />
+    <Folder name="Day51-Scenes">
+      <Composition id="D51-Hook" component={D51Hook} durationInFrames={SCENES51.Hook} fps={FPS} width={1080} height={1920} />
+      <Composition id="D51-Rule" component={D51Rule} durationInFrames={SCENES51.Rule} fps={FPS} width={1080} height={1920} />
+      <Composition id="D51-Move1" component={D51Move1} durationInFrames={SCENES51.Move1} fps={FPS} width={1080} height={1920} />
+      <Composition id="D51-Move2" component={D51Move2} durationInFrames={SCENES51.Move2} fps={FPS} width={1080} height={1920} />
+      <Composition id="D51-Punch" component={D51Punch} durationInFrames={SCENES51.Punch} fps={FPS} width={1080} height={1920} />
+      <Composition id="D51-End" component={D51End} durationInFrames={SCENES51.End} fps={FPS} width={1080} height={1920} />
     </Folder>
     <Composition id="CharTest" component={CharTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
   </>
