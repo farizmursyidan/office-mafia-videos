@@ -283,6 +283,12 @@ import {Move1 as D52Move1} from './day52/Move1';
 import {Move2 as D52Move2} from './day52/Move2';
 import {Punch as D52Punch, End as D52End} from './day52/Outro';
 import {Day53, DAY53_DURATION, SCENES53} from './Day53';
+import {Day54, DAY54_DURATION, SCENES54} from './Day54';
+import {Hook as D54Hook} from './day54/Hook';
+import {Rule as D54Rule} from './day54/Rule';
+import {Move1 as D54Move1} from './day54/Move1';
+import {Move2 as D54Move2} from './day54/Move2';
+import {Punch as D54Punch, End as D54End} from './day54/Outro';
 import {Hook as D53Hook} from './day53/Hook';
 import {Rule as D53Rule} from './day53/Rule';
 import {Move1 as D53Move1} from './day53/Move1';
@@ -702,6 +708,15 @@ export const Root: React.FC = () => (
       <Composition id="D53-Move2" component={D53Move2} durationInFrames={SCENES53.Move2} fps={FPS} width={1080} height={1920} />
       <Composition id="D53-Punch" component={D53Punch} durationInFrames={SCENES53.Punch} fps={FPS} width={1080} height={1920} />
       <Composition id="D53-End" component={D53End} durationInFrames={SCENES53.End} fps={FPS} width={1080} height={1920} />
+    </Folder>
+    <Composition id="Day54" component={Day54} durationInFrames={s(DAY54_DURATION)} fps={FPS} width={1080} height={1920} />
+    <Folder name="Day54-Scenes">
+      <Composition id="D54-Hook" component={D54Hook} durationInFrames={SCENES54.Hook} fps={FPS} width={1080} height={1920} />
+      <Composition id="D54-Rule" component={D54Rule} durationInFrames={SCENES54.Rule} fps={FPS} width={1080} height={1920} />
+      <Composition id="D54-Move1" component={D54Move1} durationInFrames={SCENES54.Move1} fps={FPS} width={1080} height={1920} />
+      <Composition id="D54-Move2" component={D54Move2} durationInFrames={SCENES54.Move2} fps={FPS} width={1080} height={1920} />
+      <Composition id="D54-Punch" component={D54Punch} durationInFrames={SCENES54.Punch} fps={FPS} width={1080} height={1920} />
+      <Composition id="D54-End" component={D54End} durationInFrames={SCENES54.End} fps={FPS} width={1080} height={1920} />
     </Folder>
     <Composition id="CharTest" component={CharTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
   </>
