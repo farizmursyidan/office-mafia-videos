@@ -10,10 +10,8 @@ STYLE = ("Read this like a sharp friend explaining office politics over coffee. 
          "160 words per minute: slightly faster through lists, slower on the punchlines. Warm, steady energy. Natural "
          "pauses between sections only, not after every sentence.")
 
-STYLE_FAST = ("Read this like a sharp friend who just found out something juicy and has twenty seconds to tell you before the boss walks in. "
-              "Male, early 30s, lively and confident, a little conspiratorial. Fast and punchy, around 215 words per minute. Almost no "
-              "pause between sentences: each line jumps straight into the next. Hit the key words hard. Never sound like an announcer. "
-              "The last line trails off upward, unfinished.")
+STYLE_FAST = ("Say this fast and punchy, like a sharp friend with juicy office gossip and one minute before the boss walks in. "
+              "Lively, confident, a little conspiratorial, almost no pauses between sentences, never like an announcer:")
 
 def main():
     script = open(sys.argv[1]).read().strip()
@@ -21,11 +19,14 @@ def main():
     voice = sys.argv[3] if len(sys.argv) > 3 else "Zubenelgenubi"
     model = sys.argv[4] if len(sys.argv) > 4 else "gemini-3.8-flash-tts"
     key = os.environ.get("GEMINI_API_KEY") or open("/root/.secrets/gemini_key").read().strip()
-    body = {
-        "contents": [{"parts": [{"text": (
+    fast = os.environ.get("PACE") == "fast"
+    # fast style: one short instruction before the text; the long notes format was often read aloud
+    text = (f"{STYLE_FAST}\n\n{script}" if fast else
             "# AUDIO PROFILE: Office Mafia narrator\n\n"
             "## THE SCENE: A sharp friend explaining office politics over coffee\n\n"
-            f"### DIRECTOR'S NOTES\n{STYLE_FAST if os.environ.get("PACE") == "fast" else STYLE}\n\n#### TRANSCRIPT\n{script}")}]}],
+            f"### DIRECTOR'S NOTES\n{STYLE}\n\n#### TRANSCRIPT\n{script}")
+    body = {
+        "contents": [{"parts": [{"text": text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},

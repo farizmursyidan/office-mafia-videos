@@ -1,0 +1,355 @@
+{
+ "duration": 58.41,
+ "lines": [
+  {
+   "text": "Your team|has a|planning chat.",
+   "start": 0.042,
+   "end": 1.336,
+   "keys": [
+    "planning",
+    "chat"
+   ]
+  },
+  {
+   "text": "You're|not in it.",
+   "start": 1.448,
+   "end": 2.063,
+   "keys": [
+    "not"
+   ]
+  },
+  {
+   "text": "And that's where|this year's work|gets handed out.",
+   "start": 2.249,
+   "end": 4.009,
+   "keys": [
+    "work",
+    "handed",
+    "out"
+   ]
+  },
+  {
+   "text": "Usually, nobody|did it on purpose.",
+   "start": 4.196,
+   "end": 5.602,
+   "keys": [
+    "nobody",
+    "purpose"
+   ]
+  },
+  {
+   "text": "Somebody typed|the names|from memory,|and yours|didn't come up.",
+   "start": 5.723,
+   "end": 8.229,
+   "keys": [
+    "memory",
+    "yours"
+   ]
+  },
+  {
+   "text": "So first,",
+   "start": 8.433,
+   "end": 8.964,
+   "keys": [
+    "first"
+   ]
+  },
+  {
+   "text": "check.",
+   "start": 9.057,
+   "end": 9.43,
+   "keys": [
+    "check"
+   ]
+  },
+  {
+   "text": "Who got work|this week|that you only|heard about later?",
+   "start": 9.598,
+   "end": 11.74,
+   "keys": [
+    "work",
+    "later"
+   ]
+  },
+  {
+   "text": "If that happened|twice,",
+   "start": 11.926,
+   "end": 12.774,
+   "keys": [
+    "twice"
+   ]
+  },
+  {
+   "text": "there's a room|you're not in.",
+   "start": 12.885,
+   "end": 13.91,
+   "keys": [
+    "room",
+    "not"
+   ]
+  },
+  {
+   "text": "Now, don't get mad.|And don't ask,",
+   "start": 14.152,
+   "end": 16.061,
+   "keys": [
+    "mad"
+   ]
+  },
+  {
+   "text": "Why wasn't|I added?",
+   "start": 16.154,
+   "end": 17.356,
+   "keys": [
+    "why"
+   ]
+  },
+  {
+   "text": "It sounds like|you're blaming|someone.",
+   "start": 17.477,
+   "end": 18.52,
+   "keys": [
+    "blaming"
+   ]
+  },
+  {
+   "text": "Send this.",
+   "start": 18.762,
+   "end": 19.172,
+   "keys": [
+    "this"
+   ]
+  },
+  {
+   "text": "Hey,",
+   "start": 19.358,
+   "end": 19.563,
+   "keys": [
+    "hey"
+   ]
+  },
+  {
+   "text": "I think I'm missing|from the|planning chat.",
+   "start": 19.656,
+   "end": 21.351,
+   "keys": [
+    "missing"
+   ]
+  },
+  {
+   "text": "Can you|add me?",
+   "start": 21.482,
+   "end": 22.078,
+   "keys": [
+    "add",
+    "me"
+   ]
+  },
+  {
+   "text": "If they dodge,",
+   "start": 22.301,
+   "end": 22.953,
+   "keys": [
+    "dodge"
+   ]
+  },
+  {
+   "text": "give them|a reason.",
+   "start": 23.046,
+   "end": 23.689,
+   "keys": [
+    "reason"
+   ]
+  },
+  {
+   "text": "People keep|asking me about|the budget, and|I don't have|the context.",
+   "start": 23.857,
+   "end": 26.604,
+   "keys": [
+    "budget",
+    "context"
+   ]
+  },
+  {
+   "text": "Now leaving|you out|makes more work|for them.",
+   "start": 26.791,
+   "end": 28.439,
+   "keys": [
+    "you",
+    "out",
+    "more",
+    "work"
+   ]
+  },
+  {
+   "text": "Okay, you're in.",
+   "start": 28.663,
+   "end": 29.529,
+   "keys": [
+    "in"
+   ]
+  },
+  {
+   "text": "Don't just|sit there.",
+   "start": 29.659,
+   "end": 30.311,
+   "keys": [
+    "sit"
+   ]
+  },
+  {
+   "text": "Day one,|scroll up|and read|everything.",
+   "start": 30.516,
+   "end": 32.5,
+   "keys": [
+    "read",
+    "everything"
+   ]
+  },
+  {
+   "text": "See who decides,|and who|only reacts.",
+   "start": 32.649,
+   "end": 34.875,
+   "keys": [
+    "decides",
+    "reacts"
+   ]
+  },
+  {
+   "text": "Then this week,|post something|they need.",
+   "start": 35.024,
+   "end": 36.7,
+   "keys": [
+    "they",
+    "need"
+   ]
+  },
+  {
+   "text": "Here's what|our side owes|in January,|and who's on it.",
+   "start": 36.868,
+   "end": 39.038,
+   "keys": [
+    "january",
+    "who's"
+   ]
+  },
+  {
+   "text": "Now people|open the chat|looking for|your list.",
+   "start": 39.261,
+   "end": 41.059,
+   "keys": [
+    "your",
+    "list"
+   ]
+  },
+  {
+   "text": "And when something|gets decided|in the hallway,",
+   "start": 41.301,
+   "end": 42.829,
+   "keys": [
+    "hallway"
+   ]
+  },
+  {
+   "text": "you write it|in there.",
+   "start": 42.922,
+   "end": 44.03,
+   "keys": [
+    "write"
+   ]
+  },
+  {
+   "text": "Just so we|don't lose it,",
+   "start": 44.216,
+   "end": 45.017,
+   "keys": [
+    "lose"
+   ]
+  },
+  {
+   "text": "here's what|we agreed.",
+   "start": 45.11,
+   "end": 45.855,
+   "keys": [
+    "agreed"
+   ]
+  },
+  {
+   "text": "Whoever writes|it down gets|the last word.",
+   "start": 46.042,
+   "end": 47.662,
+   "keys": [
+    "last",
+    "word"
+   ]
+  },
+  {
+   "text": "Asked twice,|and still|not added?",
+   "start": 47.904,
+   "end": 49.497,
+   "keys": [
+    "twice",
+    "not"
+   ]
+  },
+  {
+   "text": "Stop typing.",
+   "start": 49.618,
+   "end": 50.205,
+   "keys": [
+    "stop"
+   ]
+  },
+  {
+   "text": "Ask your boss|in person.",
+   "start": 50.335,
+   "end": 51.788,
+   "keys": [
+    "in",
+    "person"
+   ]
+  },
+  {
+   "text": "Am I supposed|to be part of|planning this year?",
+   "start": 51.937,
+   "end": 53.427,
+   "keys": [
+    "planning"
+   ]
+  },
+  {
+   "text": "Better to hear|that answer|in January|than in your review.",
+   "start": 53.651,
+   "end": 55.802,
+   "keys": [
+    "january",
+    "review"
+   ]
+  },
+  {
+   "text": "Ever been|left out|like this?",
+   "start": 56.063,
+   "end": 57.05,
+   "keys": [
+    "left",
+    "out"
+   ]
+  },
+  {
+   "text": "Go check.",
+   "start": 57.199,
+   "end": 57.544,
+   "keys": [
+    "check"
+   ]
+  },
+  {
+   "text": "Because I bet...",
+   "start": 57.693,
+   "end": 58.35,
+   "keys": [
+    "bet"
+   ]
+  }
+ ]
+}

@@ -23,22 +23,22 @@ const LINES: Line[] = [
   {text: 'Go check.|Because I bet...', start: 15.575, end: 17.07, keys: ['check']},
 ];
 
-const P = {boss: SK.navy, mate: SK.green, fin: SK.purple, you: SK.red};
-const FY = 1690; // feet, behind the captions
+export const P = {boss: SK.navy, mate: SK.green, fin: SK.purple, you: SK.red};
+export const FY = 1690; // feet, behind the captions
 
-const Av: React.FC<{x: number; y: number; c: string; r?: number}> = ({x, y, c, r = 46}) => (
+export const Av: React.FC<{x: number; y: number; c: string; r?: number}> = ({x, y, c, r = 46}) => (
   <g>
     <circle cx={x} cy={y} r={r} fill={c} stroke={SK.ink} strokeWidth={9} />
     <circle cx={x} cy={y - r * 0.16} r={r * 0.44} fill={SK.white} stroke={SK.ink} strokeWidth={6} />
   </g>
 );
-const Small: React.FC<{p: Pt; rot?: number; k?: number}> = ({p, rot = 0, k = 1}) => (
+export const Small: React.FC<{p: Pt; rot?: number; k?: number}> = ({p, rot = 0, k = 1}) => (
   <g transform={`translate(${p.x} ${p.y}) rotate(${rot}) scale(${k})`}>
     <rect x={-44} y={-98} width={88} height={150} rx={16} fill={SK.ink} />
     <rect x={-33} y={-84} width={66} height={116} rx={6} fill="#a9c8ef" />
   </g>
 );
-const Ding: React.FC<{x: number; y: number; at: number; text: string; c?: string}> = ({x, y, at, text, c = '#fff'}) => {
+export const Ding: React.FC<{x: number; y: number; at: number; text: string; c?: string}> = ({x, y, at, text, c = '#fff'}) => {
   const p = ez(useT(), at, 0.16, POP);
   const w = text.length * 32 + 60;
   return p <= 0 ? null : (
@@ -51,7 +51,7 @@ const Ding: React.FC<{x: number; y: number; at: number; text: string; c?: string
   );
 };
 /** A phone filling the frame; children are drawn inside its screen (screen x 150..930, from y 300) */
-const Big: React.FC<{title?: string; y?: number; children?: React.ReactNode}> = ({title = '2027 PLANNING', y = 0, children}) => (
+export const Big: React.FC<{title?: string; y?: number; children?: React.ReactNode}> = ({title = '2027 PLANNING', y = 0, children}) => (
   <g transform={`translate(0 ${y})`}>
     <rect x={124} y={176} width={860} height={1900} rx={96} fill="#000" opacity={0.25} />
     <rect x={100} y={150} width={860} height={1900} rx={96} fill={SK.ink} />
@@ -61,7 +61,7 @@ const Big: React.FC<{title?: string; y?: number; children?: React.ReactNode}> = 
     {children}
   </g>
 );
-const Row: React.FC<{y: number; c: string; name: string; tag?: string; at: number; ghost?: boolean}> = ({y, c, name, tag, at, ghost}) => {
+export const Row: React.FC<{y: number; c: string; name: string; tag?: string; at: number; ghost?: boolean}> = ({y, c, name, tag, at, ghost}) => {
   const p = ez(useT(), at, 0.18, POP);
   return p <= 0 ? null : (
     <g transform={`translate(${(1 - p) * 400} 0)`}>
@@ -72,7 +72,7 @@ const Row: React.FC<{y: number; c: string; name: string; tag?: string; at: numbe
     </g>
   );
 };
-const Stamp: React.FC<{x: number; y: number; at: number; text: string; c?: string; size?: number; rot?: number}> = ({x, y, at, text, c = SK.red, size = 130, rot = -8}) => {
+export const Stamp: React.FC<{x: number; y: number; at: number; text: string; c?: string; size?: number; rot?: number}> = ({x, y, at, text, c = SK.red, size = 130, rot = -8}) => {
   const t = useT();
   if (t < at) return null;
   const k = 1 + (1 - ez(t, at, 0.14)) * 1.3;
@@ -86,7 +86,7 @@ const Stamp: React.FC<{x: number; y: number; at: number; text: string; c?: strin
 };
 
 /* 1: three coworkers, phones buzzing. Same framing as the last shot, so the video loops. */
-const S1: React.FC = () => {
+export const S1: React.FC = () => {
   const t = useT();
   const bz = Math.sin(t * 60) * 5;
   const who = [
@@ -108,12 +108,11 @@ const S1: React.FC = () => {
       })}
       <Ding x={230} y={560} at={-0.2} text="ping" />
       <Ding x={850} y={590} at={0.18} text="ping" />
-      <Ding x={610} y={475} at={0.42} text="ping!" c="#ffe9ad" />
     </Shot>
   );
 };
 /* 2: the member list fills up */
-const S2: React.FC = () => (
+export const S2: React.FC = () => (
   <Shot bg={BG.navy} slide={[0, 900]} push={0.12}>
     <Big y={330}>
       <Row y={490} c={P.boss} name="BOSS" tag="in" at={0} />
@@ -123,14 +122,14 @@ const S2: React.FC = () => (
   </Shot>
 );
 /* 3: your face, huge */
-const S3: React.FC = () => (
+export const S3: React.FC = () => (
   <Shot bg={BG.red} from={1.5} shake={[0.22]} oy={900} push={0.16}>
     <Person x={500} y={3060} k={2.55} shirt={P.you} mood="shock" look={0.1} brow={1} seed={2} />
     <Stamp x={540} y={540} at={0.2} text="NOT IN" />
   </Shot>
 );
 /* 4: work flies from the boss to your teammate */
-const S4: React.FC = () => {
+export const S4: React.FC = () => {
   const t = useT();
   const cards = ['LAUNCH', 'BUDGET', 'HIRING'];
   return (
@@ -153,7 +152,7 @@ const S4: React.FC = () => {
   );
 };
 /* 5: you, with an empty list */
-const S5: React.FC = () => {
+export const S5: React.FC = () => {
   const t = useT();
   const d = ez(t, 0.25, 0.25, POP);
   return (
@@ -171,7 +170,7 @@ const S5: React.FC = () => {
   );
 };
 /* 6: don't get mad */
-const S6: React.FC = () => {
+export const S6: React.FC = () => {
   const t = useT();
   const x1 = ez(t, 0.3, 0.1);
   const x2 = ez(t, 0.38, 0.1);
@@ -188,7 +187,7 @@ const S6: React.FC = () => {
   );
 };
 /* 7: send this */
-const S7: React.FC = () => {
+export const S7: React.FC = () => {
   const t = useT();
   const up = ez(t, 0.06, 0.22, POP);
   const r = {x: 190, y: 120 - up * 330};
@@ -205,7 +204,7 @@ const S7: React.FC = () => {
     </Shot>
   );
 };
-const Msg: React.FC<{y: number; lines: string[]; at: number; mine?: boolean; cps?: number; size?: number}> = ({y, lines, at, mine = true, cps = 46, size = 68}) => {
+export const Msg: React.FC<{y: number; lines: string[]; at: number; mine?: boolean; cps?: number; size?: number}> = ({y, lines, at, mine = true, cps = 46, size = 68}) => {
   const t = useT();
   if (t < at) return null;
   const k = ez(t, at, 0.15, POP);
@@ -225,14 +224,14 @@ const Msg: React.FC<{y: number; lines: string[]; at: number; mine?: boolean; cps
   );
 };
 /* 8 and 9: the message, then the ask in close-up */
-const S8: React.FC = () => (
+export const S8: React.FC = () => (
   <Shot bg={BG.navy} slide={[0, 700]} push={0.06}>
     <Big title="BOSS" y={130}>
       <Msg y={440} at={0.02} cps={38} lines={['Hey, I think', "I'm missing from", 'the planning chat.']} />
     </Big>
   </Shot>
 );
-const S9: React.FC = () => (
+export const S9: React.FC = () => (
   <Shot bg={BG.navy} from={1.35} ox={540} oy={760} push={0.2}>
     <g transform="translate(540 760) scale(1.12) translate(-540 -760)">
       <Big title="BOSS" y={60}>
@@ -243,14 +242,14 @@ const S9: React.FC = () => (
   </Shot>
 );
 /* 10: you're in */
-const S10: React.FC = () => (
+export const S10: React.FC = () => (
   <Shot bg={BG.green} from={1.3} shake={[0.02]}>
     <Person x={540} y={FY + 110} k={1.3} shirt={P.you} front={{x: 190, y: -200}} back={{x: -190, y: -200}} mood="smile" look={0.1} />
     <Stamp x={540} y={420} at={0} text="ADDED" c={SK.green} size={140} rot={-5} />
   </Shot>
 );
 /* 11: this week */
-const S11: React.FC = () => {
+export const S11: React.FC = () => {
   const t = useT();
   const fl = ez(t, 0.14, 0.16);
   const days = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
@@ -271,7 +270,7 @@ const S11: React.FC = () => {
   );
 };
 /* 12: you post it, they look up */
-const S12: React.FC = () => {
+export const S12: React.FC = () => {
   const t = useT();
   const sl = ez(t, 0.28, 0.12);
   const wow = t > 0.42;
@@ -294,7 +293,7 @@ const TASKS = [
   {n: 'Budget sheet', c: P.fin, w: 'FIN'},
   {n: 'Team deck', c: P.mate, w: 'TEAM'},
 ];
-const List: React.FC<{names?: boolean; rowsAt: number[]; nameAt?: number[]}> = ({names, rowsAt, nameAt = []}) => {
+export const List: React.FC<{names?: boolean; rowsAt: number[]; nameAt?: number[]}> = ({names, rowsAt, nameAt = []}) => {
   const t = useT();
   return (
     <g>
@@ -316,14 +315,14 @@ const List: React.FC<{names?: boolean; rowsAt: number[]; nameAt?: number[]}> = (
     </g>
   );
 };
-const S13: React.FC = () => <Shot bg={BG.navy} slide={[0, 800]}><List rowsAt={[0.12, 0.42, 0.72]} /></Shot>;
-const S14: React.FC = () => (
+export const S13: React.FC = () => <Shot bg={BG.navy} slide={[0, 800]}><List rowsAt={[0.12, 0.42, 0.72]} /></Shot>;
+export const S14: React.FC = () => (
   <Shot bg={BG.green} from={1.3} ox={640} oy={830} push={0.08}>
     <List names rowsAt={[-1, -1, -1]} nameAt={[0.05, 0.3, 0.55]} />
   </Shot>
 );
 /* 15: you walk off with your box, and everyone notices */
-const S15: React.FC = () => {
+export const S15: React.FC = () => {
   const t = useT();
   const x = 640 + t * 330;
   const r = {x: 120, y: 130};
@@ -340,7 +339,7 @@ const S15: React.FC = () => {
     </Shot>
   );
 };
-const S16: React.FC = () => {
+export const S16: React.FC = () => {
   const t = useT();
   return (
     <Shot bg={BG.navy} from={1.4} shake={[0.05]} push={0.14}>
@@ -350,12 +349,13 @@ const S16: React.FC = () => {
   );
 };
 /* 17: the question */
-const S17: React.FC = () => {
+export const S17: React.FC = () => {
   const t = useT();
   const on = Math.floor(t * 4) % 2 === 0;
   return (
     <Shot bg={BG.green} slide={[0, -700]}>
-      <Person x={540} y={FY + 130} k={1.3} shirt={P.you} front={{x: 150, y: -190 + Math.sin(t * 16) * 26}} mood="flat" look={0.1} brow={0.8} />
+      <g><rect x={250} y={520} width={580} height={72} rx={36} fill={SK.ink} /><Txt x={540} y={570} size={40} anchor="middle" color="#ffc745">Full playbook: link in bio</Txt></g>
+      <Person x={540} y={FY + 190} k={1.24} shirt={P.you} front={{x: 150, y: -190 + Math.sin(t * 16) * 26}} mood="flat" look={0.1} brow={0.8} />
       <g transform={`translate(0 ${(1 - ez(t, 0.1, 0.2, POP)) * -300})`}>
         <rect x={110} y={340} width={860} height={150} rx={75} fill="#fff" stroke={SK.ink} strokeWidth={12} />
         <Av x={196} y={415} c={P.you} />
@@ -366,7 +366,7 @@ const S17: React.FC = () => {
   );
 };
 /* 18: check your phone. Ends on amber, the colour of the first shot, so the loop is hard to see. */
-const S18: React.FC = () => {
+export const S18: React.FC = () => {
   const t = useT();
   const load = t < 0.34;
   const blink = Math.floor(t * 7) % 2 === 0;
