@@ -141,6 +141,7 @@ python3 tools/asr_segments.py public/voice/dayN_raw.wav
 ## 5. Build the video (Remotion, fast stick-figure style)
 
 Since Jan 1 2027 every video uses the fast style. Template: `src/Fast56Long.tsx` (48 shots in 58 s).
+Second example, with almost every shot drawn new for its topic: `src/Fast55.tsx` (48 shots in 55 s, door loop).
 Copy it to `src/FastN.tsx`, register it in `src/Root.tsx`, and point it at `fast/dayN.json`.
 
 - `src/fast/kit.tsx`: `Shot` (punch-in on every cut, turning rays, shake, slide), `Cuts`, `BigCaps`, `Sticker` (hook text,
@@ -157,6 +158,8 @@ Copy it to `src/FastN.tsx`, register it in `src/Root.tsx`, and point it at `fast
 - Layout: brand line y 96, step counter y 166 to 260 (`STEPS`), content y 330 to 1250, captions centred on y 1410. Keep
   text inside x 70 to 1010, and nothing important in the lowest 450 px (the apps cover it).
 - Last shot uses the background colour of the first one and ends mid-thought, so the loop is smooth.
+- The punch-in and push enlarge the frame: keep props between x 90 and 960, and keep the first two shots' content below
+  y 480 because the hook sticker covers y 190 to 440. A speech bubble needs about 32 px per letter plus 60.
 - Check: take one frame at about 70% of every shot, put them on contact sheets and look at each one. Fix text that
   overflows its box, bubbles over faces or over each other, and stamps hiding a list.
 - Render about 3 minutes, then `normalize.sh`, then encode with `-crf 20 -maxrate 6M -bufsize 12M` (about 23 MB).
