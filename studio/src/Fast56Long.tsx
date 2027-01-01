@@ -14,7 +14,7 @@ export const LONG56_DURATION = data.duration;
 const at = (i: number, k = 0) => Math.max(0, L[i].start + (L[i].end - L[i].start) * k - 0.05);
 type R = React.FC;
 
-const X: React.FC<{a?: number}> = ({a = 0.3}) => {
+export const X: React.FC<{a?: number}> = ({a = 0.3}) => {
   const t = useT();
   const p = ez(t, a, 0.1);
   const q = ez(t, a + 0.08, 0.1);
@@ -22,7 +22,7 @@ const X: React.FC<{a?: number}> = ({a = 0.3}) => {
   return <g><path d="M250,450 L830,1130" {...o} strokeDashoffset={1 - p} opacity={p ? 1 : 0} /><path d="M830,450 L250,1130" {...o} strokeDashoffset={1 - q} opacity={q ? 1 : 0} /></g>;
 };
 /** One big character with a bubble */
-const One: React.FC<{bg: string; who: string; mood: any; say?: string; say2?: string; at2?: number; up?: boolean; k?: number; c?: string; slide?: [number, number]; rays?: string; kids?: React.ReactNode}> = ({bg, who, mood, say, say2, at2 = 0.5, up, k = 1.35, c, slide, rays, kids}) => {
+export const One: React.FC<{bg: string; who: string; mood: any; say?: string; say2?: string; at2?: number; up?: boolean; k?: number; c?: string; slide?: [number, number]; rays?: string; kids?: React.ReactNode}> = ({bg, who, mood, say, say2, at2 = 0.5, up, k = 1.35, c, slide, rays, kids}) => {
   const t = useT();
   const w = Math.sin(t * 24) * 16;
   return (
@@ -272,7 +272,7 @@ const Stop: R = () => {
   const h = handAt(470, FY + 90, 1.35, 1, r);
   return <Shot bg={BG.ink} rays="#ff6a4d" from={1.3} shake={[0.2]}><Person x={470} y={FY + 90} k={1.35} shirt={P.you} mood="worried" look={0.5} front={r} /><Small p={{x: h.x, y: h.y - 40}} rot={8} k={1.7} /><X a={0.16} /></Shot>;
 };
-const Two: React.FC<{bg: string; say: string; bossSays?: string; slide?: [number, number]; z?: number}> = ({bg, say, bossSays, slide, z}) => (
+export const Two: React.FC<{bg: string; say: string; bossSays?: string; slide?: [number, number]; z?: number}> = ({bg, say, bossSays, slide, z}) => (
   <Shot bg={bg} slide={slide} from={z ?? 1.16} rays="#fff">
     <Person x={230} y={FY} k={1.12} shirt={P.you} front={{x: 180, y: 40}} mood="flat" look={0.8} />
     <Person x={850} y={FY} k={1.12} shirt={'#5b86c4'} facing={-1} mood={bossSays ? 'shock' : 'flat'} look={0.8} seed={4} />

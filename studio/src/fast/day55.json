@@ -1,0 +1,374 @@
+{
+ "duration": 55.17,
+ "lines": [
+  {
+   "text": "A new hire|starts Monday.",
+   "start": 0.045,
+   "end": 1.255,
+   "keys": [
+    "new",
+    "hire"
+   ]
+  },
+  {
+   "text": "Your boss|asked your teammate|to train them.",
+   "start": 1.365,
+   "end": 3.275,
+   "keys": [
+    "teammate"
+   ]
+  },
+  {
+   "text": "You've been here|longer.",
+   "start": 3.395,
+   "end": 4.175,
+   "keys": [
+    "longer"
+   ]
+  },
+  {
+   "text": "And training people|is how bosses|find out who|could run a team.",
+   "start": 4.375,
+   "end": 6.915,
+   "keys": [
+    "run",
+    "team"
+   ]
+  },
+  {
+   "text": "Before you sulk,|find out why.",
+   "start": 7.115,
+   "end": 8.835,
+   "keys": [
+    "why"
+   ]
+  },
+  {
+   "text": "Ask,",
+   "start": 8.955,
+   "end": 9.285,
+   "keys": [
+    "ask"
+   ]
+  },
+  {
+   "text": "How'd you pick|who's doing|the training?",
+   "start": 9.375,
+   "end": 10.725,
+   "keys": [
+    "pick"
+   ]
+  },
+  {
+   "text": "A lot of the time|it's just,",
+   "start": 10.885,
+   "end": 11.785,
+   "keys": []
+  },
+  {
+   "text": "They were|sitting right there.",
+   "start": 11.885,
+   "end": 12.835,
+   "keys": [
+    "sitting",
+    "there"
+   ]
+  },
+  {
+   "text": "So it wasn't|personal.",
+   "start": 13.035,
+   "end": 13.735,
+   "keys": [
+    "personal"
+   ]
+  },
+  {
+   "text": "Ask for|a piece of it.",
+   "start": 13.855,
+   "end": 14.675,
+   "keys": [
+    "piece"
+   ]
+  },
+  {
+   "text": "Can I take|the client part?",
+   "start": 14.795,
+   "end": 15.845,
+   "keys": [
+    "client"
+   ]
+  },
+  {
+   "text": "I know those|accounts best.",
+   "start": 15.945,
+   "end": 16.925,
+   "keys": [
+    "best"
+   ]
+  },
+  {
+   "text": "That's easy|to say yes to.",
+   "start": 17.075,
+   "end": 18.075,
+   "keys": [
+    "yes"
+   ]
+  },
+  {
+   "text": "It's less work|for your teammate.",
+   "start": 18.185,
+   "end": 19.255,
+   "keys": [
+    "less"
+   ]
+  },
+  {
+   "text": "Boss says|it's covered?",
+   "start": 19.565,
+   "end": 20.345,
+   "keys": [
+    "covered"
+   ]
+  },
+  {
+   "text": "Fine.",
+   "start": 20.455,
+   "end": 20.655,
+   "keys": [
+    "fine"
+   ]
+  },
+  {
+   "text": "Take the new hire|to lunch.",
+   "start": 20.765,
+   "end": 21.575,
+   "keys": [
+    "lunch"
+   ]
+  },
+  {
+   "text": "Nobody ever|plans that part,",
+   "start": 21.705,
+   "end": 23.055,
+   "keys": [
+    "nobody"
+   ]
+  },
+  {
+   "text": "and they'll remember|who did.",
+   "start": 23.165,
+   "end": 24.015,
+   "keys": [
+    "remember"
+   ]
+  },
+  {
+   "text": "By Wednesday,|they'll have|fifty questions.",
+   "start": 24.325,
+   "end": 26.345,
+   "keys": [
+    "fifty",
+    "questions"
+   ]
+  },
+  {
+   "text": "Answer them|in the team chat,",
+   "start": 26.475,
+   "end": 27.585,
+   "keys": [
+    "team",
+    "chat"
+   ]
+  },
+  {
+   "text": "where everyone|can see.",
+   "start": 27.685,
+   "end": 28.755,
+   "keys": [
+    "everyone"
+   ]
+  },
+  {
+   "text": "Your boss|included.",
+   "start": 28.855,
+   "end": 29.705,
+   "keys": [
+    "boss"
+   ]
+  },
+  {
+   "text": "Same question|twice?",
+   "start": 30.015,
+   "end": 30.815,
+   "keys": [
+    "twice"
+   ]
+  },
+  {
+   "text": "Write it down.",
+   "start": 30.935,
+   "end": 31.325,
+   "keys": [
+    "write"
+   ]
+  },
+  {
+   "text": "One page,",
+   "start": 31.455,
+   "end": 32.085,
+   "keys": [
+    "one",
+    "page"
+   ]
+  },
+  {
+   "text": "how things|work here.",
+   "start": 32.185,
+   "end": 33.035,
+   "keys": []
+  },
+  {
+   "text": "Then send it up.",
+   "start": 33.175,
+   "end": 33.675,
+   "keys": [
+    "up"
+   ]
+  },
+  {
+   "text": "I made this|for the new hire.",
+   "start": 33.805,
+   "end": 34.715,
+   "keys": [
+    "made"
+   ]
+  },
+  {
+   "text": "Want to keep it|for the next one?",
+   "start": 34.825,
+   "end": 35.655,
+   "keys": [
+    "keep"
+   ]
+  },
+  {
+   "text": "Now everyone|who joins learns|from your page.",
+   "start": 35.805,
+   "end": 38.135,
+   "keys": [
+    "your",
+    "page"
+   ]
+  },
+  {
+   "text": "And claim|that next one early.",
+   "start": 38.445,
+   "end": 40.225,
+   "keys": [
+    "claim",
+    "early"
+   ]
+  },
+  {
+   "text": "Next time we hire,|I'd like to|train them.",
+   "start": 40.355,
+   "end": 41.895,
+   "keys": [
+    "train"
+   ]
+  },
+  {
+   "text": "Can you keep me|in mind?",
+   "start": 42.005,
+   "end": 42.695,
+   "keys": [
+    "me"
+   ]
+  },
+  {
+   "text": "Ask while the boss|still remembers|your page.",
+   "start": 42.835,
+   "end": 44.495,
+   "keys": [
+    "remembers"
+   ]
+  },
+  {
+   "text": "Last thing.",
+   "start": 44.825,
+   "end": 45.255,
+   "keys": [
+    "last"
+   ]
+  },
+  {
+   "text": "At your review,|don't say,",
+   "start": 45.365,
+   "end": 46.695,
+   "keys": [
+    "don't"
+   ]
+  },
+  {
+   "text": "I helped out.",
+   "start": 46.785,
+   "end": 47.385,
+   "keys": [
+    "helped"
+   ]
+  },
+  {
+   "text": "Say,",
+   "start": 47.525,
+   "end": 47.805,
+   "keys": [
+    "say"
+   ]
+  },
+  {
+   "text": "I got the new hire|ready for our|client calls.",
+   "start": 47.905,
+   "end": 49.895,
+   "keys": [
+    "ready",
+    "client",
+    "calls"
+   ]
+  },
+  {
+   "text": "That sounds like|somebody who|runs a team.",
+   "start": 50.045,
+   "end": 51.615,
+   "keys": [
+    "runs",
+    "team"
+   ]
+  },
+  {
+   "text": "Ever been|passed over|like this?",
+   "start": 51.945,
+   "end": 53.055,
+   "keys": [
+    "passed",
+    "over"
+   ]
+  },
+  {
+   "text": "Get your page|ready.",
+   "start": 53.205,
+   "end": 53.936,
+   "keys": [
+    "ready"
+   ]
+  },
+  {
+   "text": "Because|any day now...",
+   "start": 54.076,
+   "end": 55.101,
+   "keys": [
+    "any",
+    "day"
+   ]
+  }
+ ]
+}

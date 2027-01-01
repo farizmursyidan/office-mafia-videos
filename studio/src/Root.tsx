@@ -307,6 +307,7 @@ import {Move1 as D53Move1} from './day53/Move1';
 import {Move2 as D53Move2} from './day53/Move2';
 import {Punch as D53Punch, End as D53End} from './day53/Outro';
 import {Fast56Long, LONG56_DURATION} from './Fast56Long';
+import {FAST55_DURATION, Fast55} from './Fast55';
 import {FAST56_DURATION, Fast56} from './Fast56';
 import {CharTest} from './CharTest';
 import {FPS, s} from './theme';
@@ -750,6 +751,7 @@ export const Root: React.FC = () => (
       <Composition id="D56-Punch" component={D56Punch} durationInFrames={SCENES56.Punch} fps={FPS} width={1080} height={1920} />
       <Composition id="D56-End" component={D56End} durationInFrames={SCENES56.End} fps={FPS} width={1080} height={1920} />
     </Folder>
+    <Composition id="Fast55" component={Fast55} durationInFrames={Math.floor(FAST55_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Fast56Long" component={Fast56Long} durationInFrames={Math.floor(LONG56_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Fast56" component={Fast56} durationInFrames={Math.floor(FAST56_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="CharTest" component={CharTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
