@@ -50,9 +50,9 @@ preachy, never motivational-poster. English only.
 
 Hard rules:
 - No em dashes or en dashes anywhere (script, titles, descriptions, captions, code strings).
-- 80 to 115 words, so the final video lands at 30 to 45 seconds (changed Dec 14 2026: the 50 to 58 s videos kept
-  viewers only about 16% of the way through; make it as long as the idea needs and not one second longer).
-  Must stay under 60 s.
+- FAST STYLE (owner's choice, Jan 1 2027; replaces the slower 30 to 45 s videos): about one minute, full of useful
+  information, at a fast pace. 225 to 250 words, so the finished video is 55 to 59 s. Must stay under 60 s.
+  Model script: `scripts/day56.txt`.
 - No pause tags like `<short pause>` (TTS reads them aloud). Pauses are added in the edit.
 - Structure:
   1. Hook (1 to 3 very short sentences, under 2.5 s each). Talk to "you", make it about something happening
@@ -60,10 +60,13 @@ Hard rules:
      already knows. You'll be the last to know." Avoid generic openers ("X is never a surprise", "Here's why").
      The first frame must already show the hook's main visual (no empty card fading in), with motion within 0.5 s.
   2. One line of context or the rule behind it (vary the wording, see the humanizer pass)
-  3. Two or three numbered moves ("Move one: ...", or "Rule one", "Sign one"), each with one concrete, specific
-     example or exact sentence. Two strong moves beat three where one is weak.
-  4. Punch line: two short contrasting sentences
-  5. Question for the comments, then: "Tell me in the comments. The full playbook is linked on the channel."
+  3. Five to seven short steps, each a different thing to do, in the order the viewer would do them: check, ask, what to
+     do if the answer is no, what to do once it worked, when to take it further. At least three give the exact words to
+     say or send. Every step must add something new; if one only repeats another, cut it and write fewer steps.
+     Say them as a story ("Okay, you're in."), not as "Move one". The step counter on screen does the numbering.
+  4. Question for the comments, then an unfinished last line that leads back into the first line, so the video loops
+     ("Go check. Because I bet..." then "Your team has a planning chat."). No logo scene and no slow ending.
+     The on-screen pill "Full playbook: link in bio" in the last but one shot replaces the spoken plug.
 - Topic choice (Dec 14 2026, from the first stick-figure results: "Your Boss Picked You to Work the Holidays" 1.3K
   and "Your Boss Keeps Cancelling Your 1:1" 1.0K views against 72 and 164 for budget and agenda strategy topics):
   - The hook names something a boss or coworker is doing TO the viewer right now, a small injustice almost every
@@ -87,7 +90,6 @@ Humanizer pass (Dec 24 2026, owner's request), after the draft and before saving
 - Look hardest for: "it's not X, it's Y" and "Not X. Say Y." contrasts, groups of three, slogan lines, every sentence
   having the same length, and the rule line always starting "Here's the rule nobody tells you" (say it another way in
   most videos).
-- The punch line stays two short lines (the Punch scene shows two), but they do not have to mirror each other.
 - The rules in this section win over the skill: word count, structure, no dashes, the closing sentence, the links and
   the hashtags stay. Never add invented personal experiences, names, studies, quotes or numbers to sound human.
 - Only the final text goes into the script file and Notion, never the skill's drafts or notes. Count the words again
@@ -103,6 +105,26 @@ and page content with the voiceover text and a scene plan table. Follow the Day 
 
 ## 4. Voice
 
+Fast style:
+
+```bash
+cd ~/office-mafia-videos/studio
+PACE=fast python3 tools/gemini_tts.py scripts/dayN.txt public/voice/dayN_raw.wav
+python3 tools/asr_segments.py public/voice/dayN_raw.wav
+```
+
+- The voice usually reads the instruction line aloud first. That is fine: start cutting at the first script line.
+- `tools/tighten.py` cuts the take into lines and rejoins them with short gaps: 0.1 to 0.14 s inside a thought, 0.2 to
+  0.28 s before a new step. Mark caption breaks in each line with `|` (2 to 4 words, 20 characters at most).
+  Very short blips right after a line (0.05 to 0.2 s) are its last consonant: include them in the line's end time.
+- If the result is over 58.5 s, speed it up with ffmpeg `atempo` (1.1 at most) and divide every time in the json by the
+  same number. Save it as `public/voice/dayN.wav` and the lines as `src/fast/dayN.json`
+  ({duration, lines: [{text, start, end, keys}]}, keys = the 1 to 3 words drawn in amber).
+- Transcribe the final wav and compare it with the script before building.
+- Music: `python3 tools/fast_music.py <duration> music_dayNfast.wav`.
+
+The rest of this section is for the old slow style only.
+
 ```bash
 cd ~/office-mafia-videos/studio
 python3 tools/gemini_tts.py scripts/dayN.txt public/voice/dayN_raw.wav
@@ -116,7 +138,31 @@ python3 tools/asr_segments.py public/voice/dayN_raw.wav
   before each Move, the punch line and the closing question (Gemini often leaves these gaps already; Day 38 needed none). Keep the total voice under 42 s. The tool prints remapped times
   for every timestamp you pass; use those for scene and caption timing.
 
-## 5. Build the video (Remotion, stick-figure style)
+## 5. Build the video (Remotion, fast stick-figure style)
+
+Since Jan 1 2027 every video uses the fast style. Template: `src/Fast56Long.tsx` (48 shots in 58 s).
+Copy it to `src/FastN.tsx`, register it in `src/Root.tsx`, and point it at `fast/dayN.json`.
+
+- `src/fast/kit.tsx`: `Shot` (punch-in on every cut, turning rays, shake, slide), `Cuts`, `BigCaps`, `Sticker` (hook text,
+  readable on frame 0 with the sound off). `src/fast/stick.tsx`: `Person` (adds the mood `mad`).
+  `src/Fast56.tsx` and `src/Fast56Long.tsx` hold reusable shots and props: `Ding` (speech bubble), `Stamp`, `Big` (phone),
+  `Msg` (typed message), `Row`, `Board`, `One` (one big character), `Two`, `X` (crossed out), `List`, `Crown`.
+- Pace: a new shot every 1 to 1.5 s, never one longer than 2.2 s. Cut on the words: `at(line, fraction)`.
+  Neighbouring shots never share a background colour. Alternate close-up, full body, phone or board.
+- Draw at least half of the shots new for the topic (new props and situations). Do not reuse the same run of shots as the
+  last three videos.
+- Every shot shows what the line says, with something moving. A bubble or stamp adds a small joke or the key word.
+- You = red shirt in every shot, so never put you on a red background. Boss = navy (#5b86c4 on dark), teammate = green,
+  finance = purple.
+- Layout: brand line y 96, step counter y 166 to 260 (`STEPS`), content y 330 to 1250, captions centred on y 1410. Keep
+  text inside x 70 to 1010, and nothing important in the lowest 450 px (the apps cover it).
+- Last shot uses the background colour of the first one and ends mid-thought, so the loop is smooth.
+- Check: take one frame at about 70% of every shot, put them on contact sheets and look at each one. Fix text that
+  overflows its box, bubbles over faces or over each other, and stamps hiding a list.
+- Render about 3 minutes, then `normalize.sh`, then encode with `-crf 20 -maxrate 6M -bufsize 12M` (about 23 MB).
+  Verify: 55 to 59.9 s, under 40 MB, about -14 LUFS.
+
+The rest of this section describes the old slow style (Day 38 to 55). Use it only for the character drawing notes.
 
 Since Day 38 every video uses the stick-figure style (owner's choice, Dec 2026; adapted from the
 animation-styles skill, style 22): white round heads, ink limbs, coloured shirts, one hanging lamp in a dim warm
