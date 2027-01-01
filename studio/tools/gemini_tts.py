@@ -10,6 +10,11 @@ STYLE = ("Read this like a sharp friend explaining office politics over coffee. 
          "160 words per minute: slightly faster through lists, slower on the punchlines. Warm, steady energy. Natural "
          "pauses between sections only, not after every sentence.")
 
+STYLE_FAST = ("Read this like a sharp friend who just found out something juicy and has twenty seconds to tell you before the boss walks in. "
+              "Male, early 30s, lively and confident, a little conspiratorial. Fast and punchy, around 215 words per minute. Almost no "
+              "pause between sentences: each line jumps straight into the next. Hit the key words hard. Never sound like an announcer. "
+              "The last line trails off upward, unfinished.")
+
 def main():
     script = open(sys.argv[1]).read().strip()
     out = sys.argv[2]
@@ -20,7 +25,7 @@ def main():
         "contents": [{"parts": [{"text": (
             "# AUDIO PROFILE: Office Mafia narrator\n\n"
             "## THE SCENE: A sharp friend explaining office politics over coffee\n\n"
-            f"### DIRECTOR'S NOTES\n{STYLE}\n\n#### TRANSCRIPT\n{script}")}]}],
+            f"### DIRECTOR'S NOTES\n{STYLE_FAST if os.environ.get("PACE") == "fast" else STYLE}\n\n#### TRANSCRIPT\n{script}")}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
