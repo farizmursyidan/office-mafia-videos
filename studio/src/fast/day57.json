@@ -1,0 +1,318 @@
+{
+ "duration": 56.32,
+ "lines": [
+  {
+   "text": "Your teammate|messages the boss|and gets a reply|in five minutes.",
+   "start": 0.045,
+   "end": 3.075,
+   "keys": [
+    "five",
+    "minutes"
+   ]
+  },
+  {
+   "text": "You've been|waiting|since Tuesday.",
+   "start": 3.215,
+   "end": 4.575,
+   "keys": [
+    "tuesday"
+   ]
+  },
+  {
+   "text": "Meanwhile,|your work|sits there.",
+   "start": 4.715,
+   "end": 6.425,
+   "keys": [
+    "sits"
+   ]
+  },
+  {
+   "text": "Theirs moves.",
+   "start": 6.565,
+   "end": 7.235,
+   "keys": [
+    "theirs",
+    "moves"
+   ]
+  },
+  {
+   "text": "It's rarely that|your boss|likes them more.",
+   "start": 7.435,
+   "end": 9.245,
+   "keys": [
+    "likes",
+    "more"
+   ]
+  },
+  {
+   "text": "Bosses answer|whatever's easiest|to answer.",
+   "start": 9.385,
+   "end": 11.465,
+   "keys": [
+    "easiest"
+   ]
+  },
+  {
+   "text": "So first,|scroll up.",
+   "start": 11.745,
+   "end": 12.815,
+   "keys": [
+    "scroll",
+    "up"
+   ]
+  },
+  {
+   "text": "Look at your|last three messages.",
+   "start": 12.955,
+   "end": 14.145,
+   "keys": [
+    "three"
+   ]
+  },
+  {
+   "text": "Where's|the question?",
+   "start": 14.285,
+   "end": 15.075,
+   "keys": [
+    "question"
+   ]
+  },
+  {
+   "text": "If it's at|the bottom|of a paragraph,",
+   "start": 15.215,
+   "end": 16.565,
+   "keys": [
+    "bottom",
+    "paragraph"
+   ]
+  },
+  {
+   "text": "they never|got that far.",
+   "start": 16.705,
+   "end": 17.495,
+   "keys": [
+    "never"
+   ]
+  },
+  {
+   "text": "Flip it.",
+   "start": 17.775,
+   "end": 18.335,
+   "keys": [
+    "flip"
+   ]
+  },
+  {
+   "text": "Question first,|one line.",
+   "start": 18.475,
+   "end": 20.095,
+   "keys": [
+    "question",
+    "first",
+    "one"
+   ]
+  },
+  {
+   "text": "Can I send|the Acme quote|on Friday?",
+   "start": 20.235,
+   "end": 21.825,
+   "keys": [
+    "acme",
+    "friday"
+   ]
+  },
+  {
+   "text": "A yes|is enough.",
+   "start": 21.965,
+   "end": 22.905,
+   "keys": [
+    "yes",
+    "enough"
+   ]
+  },
+  {
+   "text": "Still nothing?",
+   "start": 23.185,
+   "end": 23.755,
+   "keys": [
+    "nothing"
+   ]
+  },
+  {
+   "text": "Give them|a default.",
+   "start": 23.895,
+   "end": 24.545,
+   "keys": [
+    "default"
+   ]
+  },
+  {
+   "text": "If I don't|hear back|by Thursday,|I'll go with|the lower price.",
+   "start": 24.685,
+   "end": 27.085,
+   "keys": [
+    "thursday",
+    "lower"
+   ]
+  },
+  {
+   "text": "Now staying quiet|counts as a yes.",
+   "start": 27.225,
+   "end": 28.975,
+   "keys": [
+    "quiet",
+    "yes"
+   ]
+  },
+  {
+   "text": "Then watch|your teammate.",
+   "start": 29.255,
+   "end": 30.235,
+   "keys": [
+    "watch"
+   ]
+  },
+  {
+   "text": "When do they send,|and where?",
+   "start": 30.375,
+   "end": 31.875,
+   "keys": [
+    "when",
+    "where"
+   ]
+  },
+  {
+   "text": "If the boss|answers|the team chat|at eight|in the morning,",
+   "start": 32.015,
+   "end": 34.005,
+   "keys": [
+    "eight",
+    "morning"
+   ]
+  },
+  {
+   "text": "that's your|window too.",
+   "start": 34.145,
+   "end": 35.025,
+   "keys": [
+    "window"
+   ]
+  },
+  {
+   "text": "Okay,|you got a reply.",
+   "start": 35.305,
+   "end": 36.405,
+   "keys": [
+    "reply"
+   ]
+  },
+  {
+   "text": "Write it back|in one line.",
+   "start": 36.545,
+   "end": 37.695,
+   "keys": [
+    "one",
+    "line"
+   ]
+  },
+  {
+   "text": "Great,|sending Friday|at the lower price.",
+   "start": 37.835,
+   "end": 39.675,
+   "keys": [
+    "friday",
+    "lower"
+   ]
+  },
+  {
+   "text": "Now the decision|has your name on it.",
+   "start": 39.815,
+   "end": 41.425,
+   "keys": [
+    "name"
+   ]
+  },
+  {
+   "text": "At your next|one on one,|just ask.",
+   "start": 41.705,
+   "end": 43.705,
+   "keys": [
+    "ask"
+   ]
+  },
+  {
+   "text": "What's the|fastest way|to get a yes|from you?",
+   "start": 43.845,
+   "end": 45.345,
+   "keys": [
+    "fastest",
+    "yes"
+   ]
+  },
+  {
+   "text": "Most will|tell you.",
+   "start": 45.485,
+   "end": 46.035,
+   "keys": [
+    "tell"
+   ]
+  },
+  {
+   "text": "Still the only|one waiting?",
+   "start": 46.315,
+   "end": 47.335,
+   "keys": [
+    "only"
+   ]
+  },
+  {
+   "text": "Then ask the|harder question.",
+   "start": 47.475,
+   "end": 48.565,
+   "keys": [
+    "harder"
+   ]
+  },
+  {
+   "text": "Is there something|about my work|you'd like me|to change?",
+   "start": 48.705,
+   "end": 50.555,
+   "keys": [
+    "change"
+   ]
+  },
+  {
+   "text": "Better to know|before|review season.",
+   "start": 50.695,
+   "end": 51.975,
+   "keys": [
+    "before",
+    "review"
+   ]
+  },
+  {
+   "text": "Ever been|left on read|by your boss?",
+   "start": 52.255,
+   "end": 54.145,
+   "keys": [
+    "read"
+   ]
+  },
+  {
+   "text": "Go check your|last message.",
+   "start": 54.285,
+   "end": 55.355,
+   "keys": [
+    "last"
+   ]
+  },
+  {
+   "text": "Because I bet...",
+   "start": 55.496,
+   "end": 56.061,
+   "keys": [
+    "bet"
+   ]
+  }
+ ]
+}
